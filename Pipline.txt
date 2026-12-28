@@ -1,0 +1,18 @@
+#	Stage	What it does	Owner
+1	Setup (Config)	Imports, paths, and constants (classes, epochs, batch size)	__HAGAR
+2	Data download	Download and extract LandCover.ai (41 aerial images)	__HAGAR
+3	Tiling	Cut the large orthophotos into 512×512 tiles (about 10,000 tiles)	__HAGAR
+4	Data splitting	Train / validation / test, using the official split	__AHMED
+5	Data exploration	Show sample images with their masks, and the class distribution	__AHMED
+6	Preprocessing	Normalization, random crop, flips, rotations, brightness changes, and the DataLoader	__AHMED
+7	Training functions	train_model (encoder freezing, then fine-tuning, plus early stopping)	__HANA
+8	Models	SimpleUNet (baseline), U-Net and DeepLabV3+ (pretrained), and U-Net with Dropout	__MARYAM
+9	Loss and metrics	CE+Dice loss, mIoU, IoU, and Dice	__MARYAM
+10	Grid search	Try 4 combinations of learning rate and loss, then pick the best	__MARYAM
+11	Training	Train the four models with the best settings, save the best checkpoint, and plot the training curves	__HANA
+12	Evaluation	Test set: mIoU, pixel accuracy, per-class IoU, confusion matrix, and prediction samples	__Mohamed
+13	Robustness testing	Gaussian noise, blur, brightness change, and the FGSM adversarial attack	__NOOR
+14	Seg-Grad-CAM	Show where the model looks when it predicts building and road	__NOOR
+15	Error analysis	Most confused class pairs and the hardest tiles	__ALI
+16	Speed benchmark	Latency (ms) and FPS for each model	Member __ALI
+17	Deployment	Streamlit app: upload an image and color every object	__ALI
